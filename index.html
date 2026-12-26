@@ -215,10 +215,11 @@ section[id],footer[id]{scroll-margin-top:76px}
 .chapter__no{font-family:var(--f-display);font-size:clamp(44px,5.4vw,76px);line-height:.82;font-weight:300;font-variation-settings:'opsz' 144;color:var(--ink)}
 .chapter__name{font-family:var(--f-mono);font-size:11px;letter-spacing:.3em;color:var(--ink-soft);text-transform:uppercase}
 .chapter__name b{color:var(--amber);font-weight:400}
-.chapter__aside{font-family:var(--f-mono);font-size:10px;letter-spacing:.22em;color:var(--ink-faint);text-transform:uppercase;padding-bottom:6px;text-align:right}
+.chapter__aside{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;padding-bottom:6px;text-align:right}
 
 .title{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,4.9vw,72px);line-height:1.16;letter-spacing:-.012em}
 .title .ln{padding-bottom:.12em;margin-bottom:-.12em}
+.sound .title{font-size:clamp(34px,4.1vw,58px)}
 .title .ln:nth-child(2)>span{--td:.12s}
 .lead{margin-top:28px;font-size:15.5px;line-height:2;color:var(--ink-soft);max-width:47ch}
 .lead strong{color:var(--ink);font-weight:400}
@@ -240,7 +241,7 @@ section[id],footer[id]{scroll-margin-top:76px}
 .demo{position:relative;aspect-ratio:16/10;border:1px solid var(--line);background:#050506;overflow:hidden;border-radius:2px}
 .demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(calc(1 - var(--amb,0)*.6)) saturate(calc(1 - var(--amb,0)*.4)) brightness(calc(1 + var(--amb,0)*.22));transition:filter .12s linear}
 .demo__wash{position:absolute;inset:0;background:linear-gradient(180deg,#d8cbb8,#b7a892);opacity:calc(var(--amb,0)*.62);mix-blend-mode:screen;pointer-events:none}
-.demo__hud{position:absolute;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:rgba(255,248,236,.82);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.demo__hud{position:absolute;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:rgba(255,248,236,.9);background:rgba(7,7,8,.45);padding:5px 9px;border-radius:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .demo__hud--tl{left:18px;top:16px;display:flex;align-items:center;gap:8px}
 .demo__hud--tl::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber-hi);box-shadow:0 0 8px var(--amber-hi)}
 .demo__hud--br{right:18px;bottom:14px}
@@ -299,11 +300,11 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
 }
 .hot:hover .hot__tip,.hot:focus-visible .hot__tip,.hot.is-active .hot__tip{opacity:1;transform:translate(-50%,0)}
 .hand-card{
-  position:absolute;right:-8%;bottom:-10%;width:46%;background:var(--bg);
+  position:absolute;right:-6%;bottom:-9%;width:46%;background:var(--bg);
   border:1px solid var(--line);padding:8px 8px 10px;border-radius:2px;
   box-shadow:0 36px 90px -24px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);
 }
-.hand-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hand-card img{width:100%;height:auto}
 .hand-card figcaption{margin-top:9px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-faint);display:flex;justify-content:space-between;gap:8px}
 .hand-card figcaption b{font-weight:400;color:var(--amber)}
 .mat{margin-top:40px;border-top:1px solid var(--line)}
@@ -348,7 +349,8 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
 .fig:last-child{padding-right:0}
 .fig small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.24em;color:var(--ink-faint);text-transform:uppercase}
 .fig b{display:block;margin-top:16px;font-family:var(--f-display);font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.02em;font-variation-settings:'opsz' 144}
-.fig span{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--ink-soft)}
+.fig > span{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--ink-soft)}
+.fig b span{display:inline}
 .specs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(40px,6vw,96px);margin-top:clamp(48px,6vw,84px)}
 .spec{border-top:1px solid var(--line);padding-top:22px;margin-bottom:36px}
 .spec h3{font-family:var(--f-mono);font-size:10px;font-weight:400;letter-spacing:.28em;color:var(--amber);margin-bottom:8px}
@@ -417,7 +419,8 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
 .footer__legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-faint)}
 
 /* --- rail ----------------------------------------------------------- */
-.rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:14px;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.rail.is-visible{opacity:1;pointer-events:auto}
 .rail a{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;text-decoration:none;color:var(--ink-faint)}
 .rail span{width:4px;height:4px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease),box-shadow .3s}
 .rail em{font-style:normal;font-family:var(--f-mono);font-size:9px;letter-spacing:.22em;opacity:0;transform:translateX(6px);transition:opacity .3s,transform .4s var(--ease);color:var(--ink-soft)}
@@ -1000,7 +1003,7 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
   const reduced = () => reduceMQ.matches;
 
   /* ---------------------------------------------------------- nav + progress + hero parallax */
-  const nav = $('#nav'), bar = $('.progress'), hero = $('.hero');
+  const nav = $('#nav'), bar = $('.progress'), hero = $('.hero'), rail = $('.rail');
   const heroImg = $('.hero__product img'), heroBeam = $('.hero__beam');
 
   /* QA preview hook: /?qa=1&only=light forces final states and isolates one section for screenshots */
@@ -1015,6 +1018,12 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
         if (only !== 'top') ['.hero', '.nav', '.rail', '.skip'].forEach((s) => { const el = $(s); if (el) el.style.display = 'none'; });
         target.style.display = '';
       }
+      if (only === 'top') {
+        const vh = +qs.get('vh');
+        if (vh) { hero.style.height = vh + 'px'; hero.style.minHeight = '0'; }
+      }
+      const sc = +qs.get('scroll');
+      if (sc) window.scrollTo({ top: sc, behavior: 'instant' });
     }
     const mark = () => { hero.classList.add('is-on'); $$('.reveal').forEach((el) => el.classList.add('is-in')); };
     mark(); setTimeout(mark, 400);
@@ -1025,6 +1034,7 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
     ticking = false;
     const y = window.scrollY || 0;
     nav.classList.toggle('is-scrolled', y > 24);
+    if (rail) rail.classList.toggle('is-visible', y > innerHeight * 0.55);
     const max = root.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     if (!reduced() && y < innerHeight * 1.4) {
@@ -1142,27 +1152,32 @@ input[type=range].range::-moz-range-thumb{width:18px;height:18px;border-radius:5
       const n = Math.max(30, Math.floor(w / 9));
       const gap = w / n, bw = Math.max(2, gap * 0.4), mid = h / 2;
       // baseline
-      ctx.fillStyle = 'rgba(236,230,218,.08)';
+      const glow = ctx.createLinearGradient(0, 0, w, 0);
+      glow.addColorStop(0, 'rgba(233,163,74,0)');
+      glow.addColorStop(.5, 'rgba(233,163,74,.28)');
+      glow.addColorStop(1, 'rgba(233,163,74,0)');
+      ctx.fillStyle = glow;
       ctx.fillRect(0, mid - 0.5, w, 1);
       for (let i = 0; i < n; i++) {
         const k = i / (n - 1);
         const x = gap * i + gap / 2;
         const env = Math.pow(Math.sin(Math.PI * k), 1.3);
-        let a = 0.08
-          + 0.055 * Math.sin(t * 1.1 + i * 0.42)
-          + 0.035 * Math.sin(t * 1.9 + i * 0.17)
-          + 0.025 * Math.sin(t * 3.1 + i * 1.13)
-          + 0.05 * Math.max(0, Math.sin(t * 0.8 - k * 5.2)) * env;
+        let a = 0.13
+          + 0.075 * Math.sin(t * 1.1 + i * 0.42)
+          + 0.05 * Math.sin(t * 1.9 + i * 0.17)
+          + 0.035 * Math.sin(t * 3.1 + i * 1.13)
+          + 0.09 * Math.max(0, Math.sin(t * 0.8 - k * 5.2)) * env;
         let hot = 0;
+        hover += ((px !== null ? 1 : 0) - hover) * 0.06;
         if (px !== null) {
           const d = (x - px) / (w * 0.2);
           const g = Math.exp(-d * d);
           hot = g * hover;
           a += 0.62 * hot * (0.55 + 0.45 * Math.sin(t * 5.5 + i * 0.7));
         }
-        a = Math.max(0.025, a) * env * h * 0.86;
-        if (hot > 0.04) ctx.fillStyle = `rgba(255,196,119,${Math.min(0.95, 0.35 + hot * 0.7).toFixed(3)})`;
-        else ctx.fillStyle = 'rgba(236,230,218,.26)';
+        a = Math.max(0.02, a) * env * h * 0.92;
+        if (hot > 0.04) ctx.fillStyle = `rgba(255,196,119,${Math.min(0.95, 0.4 + hot * 0.6).toFixed(3)})`;
+        else ctx.fillStyle = `rgba(233,163,74,${(0.18 + 0.62 * Math.pow(env, 2)).toFixed(3)})`;
         rr(x - bw / 2, mid - a / 2, bw, a, bw / 2);
         ctx.fill();
       }
