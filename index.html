@@ -136,15 +136,15 @@ section[id],footer[id]{scroll-margin-top:76px}
   filter:blur(24px);
 }
 .hero__beam{
-  position:absolute;left:61%;top:47%;width:min(90vw,1080px);aspect-ratio:1;
-  background:conic-gradient(from 186deg at 50% 50%,transparent 0deg,rgba(255,196,119,.3) 5deg,rgba(233,163,74,.11) 18deg,transparent 32deg);
-  filter:blur(16px);mix-blend-mode:screen;border-radius:50%;z-index:2;
+  position:absolute;left:61%;top:47%;width:min(120vw,1500px);aspect-ratio:1;
+  background:conic-gradient(from 200deg at 50% 50%,transparent 0deg,rgba(255,196,119,.28) 8deg,rgba(233,163,74,.1) 26deg,transparent 42deg);
+  filter:blur(20px);mix-blend-mode:screen;border-radius:50%;z-index:2;
   transform-origin:50% 50%;
   transform:translate(-50%,calc(-50% + var(--par,0px))) rotate(calc(var(--mx,0)*1.6deg));
   opacity:0;transition:opacity 2.6s var(--ease) .5s;
   animation:beamPulse 10s ease-in-out infinite alternate;
 }
-@keyframes beamPulse{0%{filter:blur(16px) brightness(.85)}100%{filter:blur(16px) brightness(1.15)}}
+@keyframes beamPulse{0%{filter:blur(20px) brightness(.85)}100%{filter:blur(20px) brightness(1.15)}}
 .hero__product{
   position:absolute;right:calc(var(--pad) - 3.2vw);top:48%;width:min(68vw,1040px);z-index:1;
   transform:translateY(calc(-50% + var(--par,0px)));will-change:transform;
